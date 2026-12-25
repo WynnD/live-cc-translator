@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Live CC Translator → EN</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Live camera video (or synthetic demo canvas) -->
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="demoCanvas" class="hidden"></canvas>
+
+    <!-- Interactive subtitle ROI frame & floating English captions -->
+    <div id="stage" class="stage">
+      <div id="roiBox" class="roi-box" role="region" aria-label="Subtitle capture box">
+        <canvas id="boxOverlay" class="box-overlay"></canvas>
+        <div id="roiLabel" class="roi-label">AIM AT CAPTIONS</div>
+        <div class="roi-handle handle-nw" data-handle="nw"></div>
+        <div class="roi-handle handle-ne" data-handle="ne"></div>
+        <div class="roi-handle handle-sw" data-handle="sw"></div>
+        <div class="roi-handle handle-se" data-handle="se"></div>
+      </div>
+
+      <div id="captionDock" class="caption-dock" aria-live="polite">
+        <div id="sourceText" class="source-text"></div>
+        <div id="translatedText" class="translated-text">Point at captions to translate to English</div>
+      </div>
+    </div>
+
+    <!-- Top compact bar -->
+    <header id="topBar" class="top-bar">
+      <div class="badge-group">
+        <span id="statusDot" class="dot loading"></span>
+        <span id="statusText" class="status-text">Loading…</span>
+      </div>
+      <div class="metrics-group">
+        <button id="btnLangPicker" class="lang-pill" aria-haspopup="dialog" aria-expanded="false">
+          <span id="langPillLabel">简体中文 → EN</span>
+          <span class="caret">▾</span>
+        </button>
+        <span id="latencyBadge" class="pill">-- ms</span>
+        <button id="btnCinema" class="icon-btn" title="Toggle minimal view" aria-label="Toggle minimal view">
+          <span id="cinemaIcon">⤢</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Model download / hot-swap progress card -->
+    <div id="loaderCard" class="loader-card">
+      <div id="loaderTitle" class="loader-title">Preparing On-Device Engine</div>
+      <div class="loader-sub" id="loaderSub">100% local · Zero API calls · Cached offline after load</div>
+      <div class="progress-row">
+        <span id="ocrLabel">OCR Engine</span>
+        <span id="ocrPct">0%</span>
+      </div>
+      <div class="bar"><div id="ocrBar" class="bar-fill"></div></div>
+      <div class="progress-row">
+        <span id="mtLabel">Translator → English</span>
+        <span id="mtPct">0%</span>
+      </div>
+      <div class="bar"><div id="mtBar" class="bar-fill"></div></div>
+      <div id="loaderError" class="loader-error hidden"></div>
+    </div>
+
+    <!-- Language & Model Selector Sheet -->
+    <div id="pickerBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Language and model selector">
+      <div class="sheet">
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-title">Language &amp; Models</div>
+            <div class="sheet-sub">Translating to English · All models run locally on-device</div>
+          </div>
+          <button id="btnClosePicker" class="icon-btn" aria-label="Close selector">✕</button>
+        </div>
+
+        <div class="sheet-section-label">Source Language</div>
+        <div id="langGrid" class="lang-grid"></div>
+
+        <div class="sheet-section-label">Model Overrides</div>
+        <div class="model-selects">
+          <label class="field">
+            <span>Translation Model (→ English)</span>
+            <select id="selectMtModel"></select>
+          </label>
+          <label class="field">
+            <span>OCR Recognizer</span>
+            <select id="selectRecModel"></select>
+          </label>
+          <label class="field">
+            <span>OCR Detector</span>
+            <select id="selectDetModel"></select>
+          </label>
+        </div>
+
+        <div class="sheet-footer">
+          <button id="btnApplyModels" class="btn primary full">Apply &amp; Load</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera permission prompt -->
+    <div id="cameraPrompt" class="camera-prompt hidden">
+      <div class="prompt-card">
+        <h2>Ready to Translate</h2>
+        <p id="cameraPromptMsg">Allow rear camera access to translate subtitles live on your phone.</p>
+        <div class="prompt-actions">
+          <button id="btnStartCam" class="btn primary">Start Camera</button>
+          <button id="btnStartDemo" class="btn secondary">Test Demo Mode</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom floating controls -->
+    <footer id="controlsBar" class="controls-bar">
+      <div id="zoomRow" class="zoom-row hidden">
+        <span class="zoom-label">Zoom</span>
+        <input id="zoomSlider" type="range" min="1" max="4" step="0.1" value="1" />
+        <span id="zoomVal" class="zoom-val">1.0×</span>
+      </div>
+      <div class="btn-row">
+        <button id="btnPause" class="ctrl-btn primary">Pause</button>
+        <button id="btnMode" class="ctrl-btn" title="Auto detects boxes; Turbo skips detection for single-line captions">Auto</button>
+        <button id="btnContrast" class="ctrl-btn" title="Boost contrast for glare-heavy TV screens">Contrast</button>
+        <button id="btnLock" class="ctrl-btn" title="Lock capture box position">Lock Box</button>
+        <button id="btnShowSrc" class="ctrl-btn active" title="Show recognized source text">Source</button>
+        <button id="btnDemo" class="ctrl-btn" title="Toggle synthetic subtitle test mode">Demo</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

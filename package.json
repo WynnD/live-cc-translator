@@ -1,0 +1,17 @@
+{
+  "name": "live-cc-translator",
+  "version": "0.2.0",
+  "description": "100% on-device near-real-time live video closed-captions translator to English for mobile browsers (Brave)",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run server.ts",
+    "start": "bun run server.ts",
+    "setup": "bun run scripts/setup.ts"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+certs/
+public/models/
+public/vendor/
+.DS_Store
+*.log
+*.tmp*

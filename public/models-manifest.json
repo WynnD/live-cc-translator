@@ -1,0 +1,741 @@
+{
+  "vendor": {
+    "bergamotJs": {
+      "path": "/vendor/bergamot-translator.js",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/toolkit/components/translations/bergamot-translator/bergamot-translator.js"
+    },
+    "bergamotWasm": {
+      "path": "/vendor/bergamot-translator.wasm",
+      "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-wasm/05082c31-aee8-4249-9e01-c1865afd7520.wasm",
+      "size": 4960506
+    }
+  },
+  "detModels": [
+    {
+      "id": "ppocr-v4-det",
+      "label": "PP-OCRv4 Mobile Det (4.6 MB · Fast)",
+      "path": "/models/ocr/det.onnx",
+      "url": "https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv4/ch_PP-OCRv4_det_infer.onnx",
+      "size": 4745517
+    },
+    {
+      "id": "ppocr-v5-det",
+      "label": "PP-OCRv5 Mobile Det (4.7 MB · Newer)",
+      "path": "/models/ocr/v5-det.onnx",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/main/inference.onnx",
+      "size": 4826112
+    }
+  ],
+  "recModels": [
+    {
+      "id": "ppocr-v4-zh",
+      "label": "PP-OCRv4 Chinese Mobile (10.6 MB · Fastest zh)",
+      "path": "/models/ocr/rec.onnx",
+      "url": "https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv4/ch_PP-OCRv4_rec_infer.onnx",
+      "size": 10857958,
+      "dictPath": "/models/ocr/dict.txt",
+      "dictUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/release/2.7/ppocr/utils/ppocr_keys_v1.txt",
+      "dictSize": 26000
+    },
+    {
+      "id": "ppocr-v5-cjk",
+      "label": "PP-OCRv5 CJK+EN Mobile (16.1 MB · zh-Hans/zh-Hant/ja)",
+      "path": "/models/ocr/v5-cjk-rec.onnx",
+      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/main/inference.onnx",
+      "size": 16534528,
+      "dictPath": "/models/ocr/v5-cjk-dict.txt",
+      "dictUrl": "https://huggingface.co/monkt/paddleocr-onnx/raw/main/languages/chinese/dict.txt",
+      "dictSize": 73728
+    },
+    {
+      "id": "ppocr-v5-ko",
+      "label": "PP-OCRv5 Korean Mobile (13.1 MB · ko+en)",
+      "path": "/models/ocr/v5-ko-rec.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/korean/rec.onnx",
+      "size": 13401088,
+      "dictPath": "/models/ocr/v5-ko-dict.txt",
+      "dictUrl": "https://huggingface.co/monkt/paddleocr-onnx/raw/main/languages/korean/dict.txt",
+      "dictSize": 47104
+    },
+    {
+      "id": "ppocr-v5-latin",
+      "label": "PP-OCRv5 Latin Mobile (7.7 MB · es/fr/de/it/pt/vi)",
+      "path": "/models/ocr/v5-latin-rec.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/latin/rec.onnx",
+      "size": 7862272,
+      "dictPath": "/models/ocr/v5-latin-dict.txt",
+      "dictUrl": "https://huggingface.co/monkt/paddleocr-onnx/raw/main/languages/latin/dict.txt",
+      "dictSize": 2048
+    },
+    {
+      "id": "ppocr-v5-cyrillic",
+      "label": "PP-OCRv5 Cyrillic Mobile (7.7 MB · ru)",
+      "path": "/models/ocr/v5-cyrillic-rec.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/eslav/rec.onnx",
+      "size": 7869440,
+      "dictPath": "/models/ocr/v5-cyrillic-dict.txt",
+      "dictUrl": "https://huggingface.co/monkt/paddleocr-onnx/raw/main/languages/eslav/dict.txt",
+      "dictSize": 2048
+    },
+    {
+      "id": "ppocr-v5-th",
+      "label": "PP-OCRv5 Thai Mobile (7.7 MB · th)",
+      "path": "/models/ocr/v5-th-rec.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/thai/rec.onnx",
+      "size": 7872512,
+      "dictPath": "/models/ocr/v5-th-dict.txt",
+      "dictUrl": "https://huggingface.co/monkt/paddleocr-onnx/raw/main/languages/thai/dict.txt",
+      "dictSize": 2048
+    },
+    {
+      "id": "ppocr-v5-ar",
+      "label": "PP-OCRv5 Arabic Mobile (8.8 MB · ar)",
+      "path": "/models/ocr/v5-ar-rec.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/languages/arabic/rec.onnx",
+      "size": 8978432,
+      "dictPath": "/models/ocr/v5-ar-dict.txt",
+      "dictUrl": "https://huggingface.co/monkt/paddleocr-onnx/raw/main/languages/arabic/dict.txt",
+      "dictSize": 2048
+    }
+  ],
+  "languages": [
+    {
+      "code": "zh-Hans",
+      "bergamotCode": "zh",
+      "name": "Chinese (Simplified)",
+      "nativeName": "简体中文",
+      "shortLabel": "简体中文",
+      "defaultDet": "ppocr-v4-det",
+      "defaultRec": "ppocr-v4-zh",
+      "compatibleRecs": [
+        "ppocr-v4-zh",
+        "ppocr-v5-cjk"
+      ],
+      "demoLines": [
+        "我们必须在天黑之前离开这里。",
+        "你真的相信他说的话吗？",
+        "如果这是最后一次机会，我不会放弃。",
+        "快看，那边有一束光！"
+      ],
+      "mtModels": [
+        {
+          "id": "zh-Hans-mobile",
+          "label": "Bergamot v2.1 Mobile (53 MB · Balanced)",
+          "files": {
+            "vocab": {
+              "path": "/models/mt/vocab.zhen.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/17ff5d42-6d4c-42f8-ad3c-b8042b5bafa7.spm",
+              "size": 1359697,
+              "name": "vocab.zhen.spm"
+            },
+            "model": {
+              "path": "/models/mt/model.zhen.intgemm.alphas.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/715efbde-c974-4696-981a-83c0c5f82ad5.bin",
+              "size": 43977787,
+              "name": "model.zhen.intgemm.alphas.bin"
+            },
+            "lex": {
+              "path": "/models/mt/lex.50.50.zhen.s2t.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/ae5f53d2-59ec-4aad-944d-999e50d6a65c.bin",
+              "size": 9219192,
+              "name": "lex.50.50.zhen.s2t.bin"
+            }
+          }
+        },
+        {
+          "id": "zh-Hans-tiny",
+          "label": "Bergamot v2.0a1 Tiny (34 MB · Lowest Latency)",
+          "files": {
+            "model": {
+              "path": "/models/mt/zh-Hans-v2.0a1/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/f669d62a-12c8-46fa-b029-0f047fe6afc6.bin",
+              "size": 25461051,
+              "name": "model.zhen.intgemm.alphas.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/zh-Hans-v2.0a1/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/1252ca3b-1520-4b62-891c-3652cab82637.spm",
+              "size": 1332993,
+              "name": "vocab.zhen.spm"
+            },
+            "lex": {
+              "path": "/models/mt/zh-Hans-v2.0a1/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/f22c4dcb-85b2-442a-bfe0-096d207c7bea.bin",
+              "size": 7556580,
+              "name": "lex.50.50.zhen.s2t.bin"
+            }
+          }
+        },
+        {
+          "id": "zh-Hans-quality",
+          "label": "Bergamot v2.0 Full (68 MB · Highest Quality)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/zh-Hans-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/645c720c-6920-470d-9bb7-3f9a6b0a9cae.bin",
+              "size": 9220016,
+              "name": "lex.50.50.zhen.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/zh-Hans-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/88a4925d-ff4a-4c76-8813-95e2ac600b14.spm",
+              "size": 1359697,
+              "name": "vocab.zhen.spm"
+            },
+            "model": {
+              "path": "/models/mt/zh-Hans-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/052699bf-6f88-4c74-bb14-e49a943b4f59.bin",
+              "size": 59504955,
+              "name": "model.zhen.intgemm.alphas.bin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "zh-Hant",
+      "bergamotCode": "zh-Hant",
+      "name": "Chinese (Traditional)",
+      "nativeName": "繁體中文",
+      "shortLabel": "繁體中文",
+      "defaultDet": "ppocr-v5-det",
+      "defaultRec": "ppocr-v5-cjk",
+      "compatibleRecs": [
+        "ppocr-v5-cjk",
+        "ppocr-v4-zh"
+      ],
+      "demoLines": [
+        "我們必須在天黑之前離開這裡。",
+        "你真的相信他說的話嗎？",
+        "如果這是最後一次機會，我不會放棄。"
+      ],
+      "mtModels": [
+        {
+          "id": "zh-Hant-v2.0",
+          "label": "Bergamot v2.0 (52 MB)",
+          "files": {
+            "model": {
+              "path": "/models/mt/zh-Hant-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522194230--6ca6db97-6bce-4110-981f-350e15965675--8323efd2-43e9-4886-9f60-35870d1744ea.bin",
+              "size": 43849787,
+              "name": "model.zhen.intgemm.alphas.bin"
+            },
+            "trgvocab": {
+              "path": "/models/mt/zh-Hant-v2.0/trgvocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522194217--5e1d7df1-80a8-4142-ae9d-0ff51b8c2fbc--5e39a274-9805-4d87-a950-39b3d95aac93.spm",
+              "size": 812572,
+              "name": "trgvocab.zhen.spm"
+            },
+            "lex": {
+              "path": "/models/mt/zh-Hant-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522194215--6c386193-432a-422f-be5f-3cad0977e52b--a52e4a54-5f80-43ce-b873-1bc792ec1483.bin",
+              "size": 6385944,
+              "name": "lex.50.50.zhen.s2t.bin"
+            },
+            "srcvocab": {
+              "path": "/models/mt/zh-Hant-v2.0/srcvocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522194213--ad6a9ed2-06ed-4c72-b6ba-aa4492bd582f--72fab356-41da-4bd6-a22c-aa5456ba3ea1.spm",
+              "size": 769669,
+              "name": "srcvocab.zhen.spm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "bergamotCode": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "shortLabel": "日本語",
+      "defaultDet": "ppocr-v5-det",
+      "defaultRec": "ppocr-v5-cjk",
+      "compatibleRecs": [
+        "ppocr-v5-cjk"
+      ],
+      "demoLines": [
+        "暗くなる前にここを出なければならない。",
+        "本当に彼の言葉を信じているのか？",
+        "これが最後のチャンスだ。"
+      ],
+      "mtModels": [
+        {
+          "id": "ja-v2.1",
+          "label": "Bergamot v2.1 Mobile (53 MB)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/ja-v2.1/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/4e6b3270-8a2f-491d-b717-f99749328622.bin",
+              "size": 9348172,
+              "name": "lex.50.50.jaen.s2t.bin"
+            },
+            "model": {
+              "path": "/models/mt/ja-v2.1/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/2b066368-11b5-4cee-92e8-e6156b334f80.bin",
+              "size": 43977787,
+              "name": "model.jaen.intgemm.alphas.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/ja-v2.1/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/6f4898e3-ebaa-4a79-a1af-93a4f65b96fa.spm",
+              "size": 1443222,
+              "name": "vocab.jaen.spm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "ko",
+      "bergamotCode": "ko",
+      "name": "Korean",
+      "nativeName": "한국어",
+      "shortLabel": "한국어",
+      "defaultDet": "ppocr-v5-det",
+      "defaultRec": "ppocr-v5-ko",
+      "compatibleRecs": [
+        "ppocr-v5-ko"
+      ],
+      "demoLines": [
+        "어두워지기 전에 여기를 떠나야 해.",
+        "정말 그의 말을 믿는 거야?",
+        "이게 마지막 기회야."
+      ],
+      "mtModels": [
+        {
+          "id": "ko-v2.1",
+          "label": "Bergamot v2.1 Mobile (53 MB)",
+          "files": {
+            "model": {
+              "path": "/models/mt/ko-v2.1/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/bf6d1f85-351f-4934-934d-8a7b0d118270.bin",
+              "size": 43977787,
+              "name": "model.koen.intgemm.alphas.bin"
+            },
+            "lex": {
+              "path": "/models/mt/ko-v2.1/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/66a51334-41dd-4f08-bd22-6016035d6904.bin",
+              "size": 8617516,
+              "name": "lex.50.50.koen.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/ko-v2.1/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/409950da-3a7f-4a0a-bd3e-9f655d7150eb.spm",
+              "size": 1410063,
+              "name": "vocab.koen.spm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "bergamotCode": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "shortLabel": "ES",
+      "defaultDet": "ppocr-v4-det",
+      "defaultRec": "ppocr-v5-latin",
+      "compatibleRecs": [
+        "ppocr-v5-latin"
+      ],
+      "demoLines": [
+        "Tenemos que salir de aquí antes de que anochezca.",
+        "¿De verdad crees lo que dijo?",
+        "Si esta es la última oportunidad, no me rendiré."
+      ],
+      "mtModels": [
+        {
+          "id": "es-v2.0",
+          "label": "Bergamot v2.0 (36 MB · Quality)",
+          "files": {
+            "model": {
+              "path": "/models/mt/es-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/d7256ea9-7731-4f15-866c-62998eef93b9.bin",
+              "size": 31561787,
+              "name": "model.esen.intgemm.alphas.bin"
+            },
+            "lex": {
+              "path": "/models/mt/es-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/a55a9cf2-8a8c-4942-a528-91e93d081746.bin",
+              "size": 4636248,
+              "name": "lex.50.50.esen.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/es-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/8695cc3d-7897-4c29-808b-bc983a93d1cd.spm",
+              "size": 816054,
+              "name": "vocab.esen.spm"
+            }
+          }
+        },
+        {
+          "id": "es-v1.0",
+          "label": "Bergamot v1.0 (21 MB · Fast)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/es-v1.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/54c5d8e2-3900-4a31-860e-8a18f7d028b5.bin",
+              "size": 3860888,
+              "name": "lex.50.50.esen.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/es-v1.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/cab5e093-7b55-47ea-a247-9747cc0109e3.spm",
+              "size": 825463,
+              "name": "vocab.esen.spm"
+            },
+            "model": {
+              "path": "/models/mt/es-v1.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/9ee26e91-9b52-44ba-8d30-c0230dd587b2.bin",
+              "size": 17140755,
+              "name": "model.esen.intgemm.alphas.bin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "fr",
+      "bergamotCode": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "shortLabel": "FR",
+      "defaultDet": "ppocr-v4-det",
+      "defaultRec": "ppocr-v5-latin",
+      "compatibleRecs": [
+        "ppocr-v5-latin"
+      ],
+      "demoLines": [
+        "Nous devons partir d'ici avant la tombée de la nuit.",
+        "Tu crois vraiment ce qu'il a dit ?"
+      ],
+      "mtModels": [
+        {
+          "id": "fr-v2.0",
+          "label": "Bergamot v2.0 (36 MB · Quality)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/fr-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/c4d99496-81bf-480f-b0bb-3aebacdcbe8e.bin",
+              "size": 4824120,
+              "name": "lex.50.50.fren.s2t.bin"
+            },
+            "model": {
+              "path": "/models/mt/fr-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/8ef78b1c-df6c-49fc-8cae-cf8c0c2a6630.bin",
+              "size": 31561787,
+              "name": "model.fren.intgemm.alphas.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/fr-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/11ecb9da-60dd-4b39-aa12-27883099294b.spm",
+              "size": 814404,
+              "name": "vocab.fren.spm"
+            }
+          }
+        },
+        {
+          "id": "fr-v1.0",
+          "label": "Bergamot v1.0 (26 MB · Fast)",
+          "files": {
+            "vocab": {
+              "path": "/models/mt/fr-v1.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/3096e2ad-89fe-4f9b-aac7-57f011bd4c49.spm",
+              "size": 831382,
+              "name": "vocab.fren.spm"
+            },
+            "model": {
+              "path": "/models/mt/fr-v1.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/e8e44aae-f20c-48c7-89c8-dade397a5858.bin",
+              "size": 17140961,
+              "name": "model.fren.intgemm.alphas.bin"
+            },
+            "lex": {
+              "path": "/models/mt/fr-v1.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/75287f2c-8f15-4045-a435-ec1b9394d973.bin",
+              "size": 8818768,
+              "name": "lex.50.50.fren.s2t.bin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "de",
+      "bergamotCode": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "shortLabel": "DE",
+      "defaultDet": "ppocr-v4-det",
+      "defaultRec": "ppocr-v5-latin",
+      "compatibleRecs": [
+        "ppocr-v5-latin"
+      ],
+      "demoLines": [
+        "Wir müssen hier weg, bevor es dunkel wird.",
+        "Glaubst du wirklich, was er gesagt hat?"
+      ],
+      "mtModels": [
+        {
+          "id": "de-v2.0",
+          "label": "Bergamot v2.0 (36 MB · Quality)",
+          "files": {
+            "vocab": {
+              "path": "/models/mt/de-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/8ad4d93e-21e6-4862-81d5-c1c3a7d0767b.spm",
+              "size": 810073,
+              "name": "vocab.deen.spm"
+            },
+            "lex": {
+              "path": "/models/mt/de-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/d0e4efcb-6145-43db-a69e-568904cc2925.bin",
+              "size": 4945796,
+              "name": "lex.50.50.deen.s2t.bin"
+            },
+            "model": {
+              "path": "/models/mt/de-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/f44b1b1b-9df6-4ece-971e-0e5ce96fae54.bin",
+              "size": 31561787,
+              "name": "model.deen.intgemm.alphas.bin"
+            }
+          }
+        },
+        {
+          "id": "de-v1.0",
+          "label": "Bergamot v1.0 (22 MB · Fast)",
+          "files": {
+            "model": {
+              "path": "/models/mt/de-v1.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/8e3df11a-c2fc-422a-bc2d-ae234dab44c9.bin",
+              "size": 17140837,
+              "name": "model.deen.intgemm.alphas.bin"
+            },
+            "lex": {
+              "path": "/models/mt/de-v1.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/e2f7beb4-b45d-49da-b83e-ff421ad1268c.bin",
+              "size": 5047568,
+              "name": "lex.50.50.deen.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/de-v1.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/9fb51529-8473-4138-a9e0-0a588ab574f0.spm",
+              "size": 784269,
+              "name": "vocab.deen.spm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "it",
+      "bergamotCode": "it",
+      "name": "Italian",
+      "nativeName": "Italiano",
+      "shortLabel": "IT",
+      "defaultDet": "ppocr-v4-det",
+      "defaultRec": "ppocr-v5-latin",
+      "compatibleRecs": [
+        "ppocr-v5-latin"
+      ],
+      "demoLines": [
+        "Dobbiamo andarcene prima che faccia buio.",
+        "Credi davvero a quello che ha detto?"
+      ],
+      "mtModels": [
+        {
+          "id": "it-v2.0",
+          "label": "Bergamot v2.0 (36 MB)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/it-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/122ac310-0f7b-40d5-b49d-bcee81077c85.bin",
+              "size": 4713616,
+              "name": "lex.50.50.iten.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/it-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/51b5a437-9daa-481e-a9bc-311f2b3f490c.spm",
+              "size": 812724,
+              "name": "vocab.iten.spm"
+            },
+            "model": {
+              "path": "/models/mt/it-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/a6e3de84-6612-4546-a4ef-b658ee23ca08.bin",
+              "size": 31561787,
+              "name": "model.iten.intgemm.alphas.bin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "pt",
+      "bergamotCode": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "shortLabel": "PT",
+      "defaultDet": "ppocr-v4-det",
+      "defaultRec": "ppocr-v5-latin",
+      "compatibleRecs": [
+        "ppocr-v5-latin"
+      ],
+      "demoLines": [
+        "Temos que sair daqui antes de escurecer.",
+        "Você realmente acredita no que ele disse?"
+      ],
+      "mtModels": [
+        {
+          "id": "pt-v2.0",
+          "label": "Bergamot v2.0 (36 MB)",
+          "files": {
+            "vocab": {
+              "path": "/models/mt/pt-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/9f79e7dc-18ca-4ee7-ad79-2935e46b7d9a.spm",
+              "size": 816726,
+              "name": "vocab.pten.spm"
+            },
+            "lex": {
+              "path": "/models/mt/pt-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/3a6531f9-2ab9-4164-852e-29d5242ceeaa.bin",
+              "size": 4634492,
+              "name": "lex.50.50.pten.s2t.bin"
+            },
+            "model": {
+              "path": "/models/mt/pt-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/6a2cb71f-cf08-431a-a4a2-22e450750408.bin",
+              "size": 31561787,
+              "name": "model.pten.intgemm.alphas.bin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "ru",
+      "bergamotCode": "ru",
+      "name": "Russian",
+      "nativeName": "Русский",
+      "shortLabel": "RU",
+      "defaultDet": "ppocr-v5-det",
+      "defaultRec": "ppocr-v5-cyrillic",
+      "compatibleRecs": [
+        "ppocr-v5-cyrillic"
+      ],
+      "demoLines": [
+        "Мы должны уйти отсюда до наступления темноты.",
+        "Ты правда веришь в то, что он сказал?"
+      ],
+      "mtModels": [
+        {
+          "id": "ru-v2.1",
+          "label": "Bergamot v2.1 (36 MB)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/ru-v2.1/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260901210100--fd808a7b-0081-427d-83a5-7043bdd97a87--215ca362-0436-495d-b89d-542187b696cb.bin",
+              "size": 4397908,
+              "name": "lex.50.50.ruen.s2t.bin"
+            },
+            "model": {
+              "path": "/models/mt/ru-v2.1/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260901210056--9781ee2a-d15e-4fe8-893d-687193373fff--37b65106-c6cd-4ed2-a28e-3acd72725429.bin",
+              "size": 31561787,
+              "name": "model.ruen.intgemm.alphas.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/ru-v2.1/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260901210058--222363ca-4a98-48a9-9162-65acdffc2572--ba370dc8-709d-42cd-b68c-83b912bd3e38.spm",
+              "size": 952371,
+              "name": "vocab.ruen.spm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "th",
+      "bergamotCode": "th",
+      "name": "Thai",
+      "nativeName": "ไทย",
+      "shortLabel": "TH",
+      "defaultDet": "ppocr-v5-det",
+      "defaultRec": "ppocr-v5-th",
+      "compatibleRecs": [
+        "ppocr-v5-th"
+      ],
+      "demoLines": [
+        "เราต้องออกจากที่นี่ก่อนมืด",
+        "คุณเชื่อสิ่งที่เขาพูดจริงๆ เหรอ"
+      ],
+      "mtModels": [
+        {
+          "id": "th-v2.0",
+          "label": "Bergamot v2.0 (36 MB)",
+          "files": {
+            "lex": {
+              "path": "/models/mt/th-v2.0/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522193112--cc62d282-fc42-4465-b72e-911466f813f2--3bb43596-e613-4553-afc1-ea0cfc1215c0.bin",
+              "size": 4487056,
+              "name": "lex.50.50.then.s2t.bin"
+            },
+            "vocab": {
+              "path": "/models/mt/th-v2.0/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522193057--0dcc1a4a-ca77-43fb-a034-ebc94de8f247--73cdb249-b2b2-44f6-85b4-cd3a2f8c5607.spm",
+              "size": 995429,
+              "name": "vocab.then.spm"
+            },
+            "model": {
+              "path": "/models/mt/th-v2.0/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/20260522193109--d9494dd9-d382-4b84-b600-1445bbb07847--7bfb305f-f514-4d81-b390-f8bc76b5b461.bin",
+              "size": 31561787,
+              "name": "model.then.intgemm.alphas.bin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "ar",
+      "bergamotCode": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "shortLabel": "AR",
+      "defaultDet": "ppocr-v5-det",
+      "defaultRec": "ppocr-v5-ar",
+      "compatibleRecs": [
+        "ppocr-v5-ar"
+      ],
+      "demoLines": [
+        "يجب أن نغادر هذا المكان قبل حلول الظلام.",
+        "هل تصدق حقاً ما قاله؟"
+      ],
+      "mtModels": [
+        {
+          "id": "ar-v2.2",
+          "label": "Bergamot v2.2 (36 MB)",
+          "files": {
+            "vocab": {
+              "path": "/models/mt/ar-v2.2/vocab.spm",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/2dc6ab68-1f3e-4149-9c7c-d3dc1e6f70c3.spm",
+              "size": 860035,
+              "name": "vocab.aren.spm"
+            },
+            "model": {
+              "path": "/models/mt/ar-v2.2/model.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/d66f948a-452f-45d4-adc1-e9cb9acb8766.bin",
+              "size": 31561787,
+              "name": "model.aren.intgemm.alphas.bin"
+            },
+            "lex": {
+              "path": "/models/mt/ar-v2.2/lex.bin",
+              "url": "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/856e509e-56c6-4b05-ab20-acd66650eaf0.bin",
+              "size": 4627200,
+              "name": "lex.50.50.aren.s2t.bin"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
